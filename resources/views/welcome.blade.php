@@ -298,7 +298,8 @@
 <body class="antialiased">
 
     {{-- ===== NAVBAR ===== --}}
-    <header class="border-b sticky top-0 bg-[var(--cream)]/95 backdrop-blur z-50" style="border-color:var(--line)">
+    <header class="border-b sticky top-0 bg-[var(--cream)]/95 backdrop-blur z-50" style="border-color:var(--line)"
+            x-data="{ profileOpen: false }">
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="{{ route('welcome') }}" class="flex items-center gap-2.5 flex-shrink-0">
                 <svg class="w-9 h-9" style="color:var(--soga)" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -328,20 +329,81 @@
             </nav>
 
             <div class="flex items-center gap-3 flex-shrink-0">
-                @auth
                 <a href="{{ route('dashboard') }}"
-                   class="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition hover:opacity-90 shadow-sm"
+                   class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white transition hover:opacity-90 shadow-sm"
                    style="background:var(--wedel)">
-                    Buka Dashboard
+                    @auth
+                        Buka Dashboard
+                    @else
+                        Mulai Kuis
+                    @endauth
                 </a>
+
+                @auth
+                <div class="relative" @click.away="profileOpen = false">
+                    <button @click="profileOpen = !profileOpen"
+                            type="button"
+                            title="Profil Saya"
+                            aria-label="Profil Saya"
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-white font-semibold text-sm flex items-center justify-center transition hover:opacity-90 cursor-pointer"
+                            style="background:var(--soga)">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </button>
+
+                    <div x-show="profileOpen"
+                         x-transition:enter="transition ease-out duration-100"
+                         x-transition:enter-start="opacity-0 translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         class="absolute right-0 mt-2 w-56 rounded-2xl shadow-lg border py-1.5 z-50"
+                         style="background:var(--card); border-color:var(--line); display:none;">
+                        <div class="px-4 py-2.5 border-b" style="border-color:var(--line)">
+                            <p class="text-sm font-medium truncate" style="color:var(--ink)">{{ auth()->user()->name }}</p>
+                            <p class="text-xs truncate" style="color:var(--muted)">{{ auth()->user()->email }}</p>
+                        </div>
+                        <a href="{{ route('profile') }}"
+                           class="flex items-center gap-2.5 px-4 py-2 text-sm transition hover:opacity-80"
+                           style="color:var(--ink)">
+                            <svg class="w-4 h-4" style="color:var(--muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            Profil Saya
+                        </a>
+                        @if(collect(session('userProgress', []))->where('status', 'completed')->count() === 5)
+                        <a href="{{ route('certificate') }}"
+                           class="flex items-center gap-2.5 px-4 py-2 text-sm transition hover:opacity-80"
+                           style="color:var(--ink)">
+                            <svg class="w-4 h-4" style="color:var(--muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Sertifikat Saya
+                        </a>
+                        @endif
+                        <hr class="my-1" style="border-color:var(--line)">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit"
+                                    class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition text-left cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                </svg>
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
+                </div>
                 @else
-                <a href="{{ route('login') }}" class="hidden sm:inline text-sm font-medium hover:opacity-70 transition">
-                    Masuk
-                </a>
-                <a href="{{ route('register') }}"
-                   class="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition hover:opacity-90 shadow-sm"
-                   style="background:var(--wedel)">
-                    Daftar Gratis
+                <a href="{{ route('login') }}"
+                   title="Masuk ke Akun"
+                   aria-label="Masuk ke Akun"
+                   class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition hover:bg-white"
+                   style="background:var(--card); border-color:var(--line); color:var(--wedel)">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
                 </a>
                 @endauth
             </div>
@@ -369,7 +431,7 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3 mb-10">
-                    <a href="{{ route('register') }}"
+                    <a href="{{ route('dashboard') }}"
                        class="px-7 py-3.5 rounded-full text-white font-semibold text-[15px] transition hover:opacity-90 shadow-sm"
                        style="background:var(--wedel)">
                         Mulai Sinau →
@@ -872,12 +934,12 @@
                 Siap mulai level pertamamu?
             </h2>
             <p class="mb-8 max-w-md mx-auto" style="color:#C9D9E8">
-                Daftar gratis, mulai dari Ngoko Lugu, dan kumpulkan XP pertamamu hari ini.
+                Mulai langsung dari Ngoko Lugu tanpa perlu login, dan kumpulkan XP pertamamu hari ini.
             </p>
-            <a href="{{ route('register') }}"
+            <a href="{{ route('dashboard') }}"
                class="inline-block px-8 py-3.5 rounded-full font-semibold text-[15px] transition hover:opacity-90 shadow-md"
                style="background:var(--gold); color:var(--ink)">
-                Daftar Sekarang
+                Mulai Kuis Sekarang →
             </a>
         </div>
     </section>

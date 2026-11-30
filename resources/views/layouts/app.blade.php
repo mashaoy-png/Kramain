@@ -69,7 +69,13 @@
 
             <div class="flex-1"></div>
 
-            @auth
+            @php
+                $navXp = auth()->check()
+                    ? auth()->user()->totalXp()
+                    : collect(session('userProgress', []))->sum('xp_earned');
+                $navCertReady = collect(session('userProgress', []))->where('status', 'completed')->count() === 5;
+            @endphp
+
             {{-- XP Chip --}}
             <div class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold select-none border"
                  style="background:#FBF3DF; border-color:#EAD9AE; color:var(--soga)">
@@ -81,14 +87,17 @@
                              1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0
                              00.951-.69l1.07-3.292z"/>
                 </svg>
-                {{ auth()->user()->totalXp() }} XP
+                {{ $navXp }} XP
             </div>
 
+            @auth
             {{-- Profile Dropdown --}}
             <div class="relative" @click.away="profileOpen = false">
                 <button @click="profileOpen = !profileOpen"
+                        title="Profil Saya"
+                        aria-label="Profil Saya"
                         class="w-9 h-9 rounded-full text-white font-semibold text-sm flex items-center
-                               justify-center transition hover:opacity-90"
+                               justify-center transition hover:opacity-90 cursor-pointer"
                         style="background:var(--wedel)">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </button>
@@ -112,7 +121,7 @@
                         </svg>
                         Profil Saya
                     </a>
-                    @if(auth()->user()->certificate_available ?? false)
+                    @if($navCertReady || (auth()->user()->certificate_available ?? false))
                     <a href="{{ route('certificate') }}"
                        class="flex items-center gap-2.5 px-4 py-2 text-sm transition hover:opacity-80"
                        style="color:var(--ink)">
@@ -128,7 +137,7 @@
                         @csrf
                         <button type="submit"
                                 class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-red-600
-                                       hover:bg-red-50 transition text-left">
+                                       hover:bg-red-50 transition text-left cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0
@@ -140,14 +149,16 @@
                 </div>
             </div>
             @else
-            <div class="flex items-center gap-2">
-                <a href="{{ route('login') }}" class="text-sm font-medium px-3.5 py-1.5 rounded-full hover:opacity-80 transition" style="color:var(--ink)">
-                    Masuk
-                </a>
-                <a href="{{ route('register') }}" class="text-sm font-semibold text-white px-4 py-1.5 rounded-full hover:opacity-90 transition shadow-sm" style="background:var(--wedel)">
-                    Daftar
-                </a>
-            </div>
+            <a href="{{ route('login') }}"
+               title="Masuk ke Akun"
+               aria-label="Masuk ke Akun"
+               class="w-9 h-9 rounded-full border flex items-center justify-center transition hover:opacity-80"
+               style="background:var(--cream); border-color:var(--line); color:var(--wedel)">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+            </a>
             @endauth
         </div>
     </header>
@@ -219,8 +230,7 @@
                 </svg>
                 Kamus
             </a>
-            @auth
-            <a href="{{ route('profile') }}"
+            <a href="{{ auth()->check() ? route('profile') : route('login') }}"
                class="flex-1 flex flex-col items-center gap-0.5 pt-3 pb-2.5 text-xs font-medium transition"
                style="color:{{ request()->routeIs('profile') ? 'var(--wedel)' : 'var(--muted)' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -229,17 +239,6 @@
                 </svg>
                 Profil
             </a>
-            @else
-            <a href="{{ route('login') }}"
-               class="flex-1 flex flex-col items-center gap-0.5 pt-3 pb-2.5 text-xs font-medium transition"
-               style="color:var(--muted)">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
-                </svg>
-                Masuk
-            </a>
-            @endauth
         </div>
     </nav>
 
