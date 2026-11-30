@@ -7,7 +7,11 @@
 {{-- ===== HEADER ===== --}}
 <div class="mb-8">
     <h1 class="font-display font-bold text-2xl mb-1" style="color:var(--ink)">
-        Halo, {{ auth()->user()->name }} 👋
+        @auth
+            Halo, {{ auth()->user()->name }} 👋
+        @else
+            Halo, Selamat Belajar! 👋
+        @endauth
     </h1>
     <p style="color:var(--muted)">Pilih level untuk melanjutkan perjalanan belajar unggah-ungguh kamu.</p>
 </div>
@@ -165,6 +169,11 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
+                    </a>
+                    <a href="{{ route('levels.quiz', $level->id) }}"
+                       class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium rounded-full border transition hover:opacity-80"
+                       style="color:var(--wedel); border-color:var(--wedel)">
+                        Mulai Kuis
                     </a>
                     @endif
 

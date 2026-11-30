@@ -6,7 +6,7 @@
 
 <div class="mb-7 text-center">
     <h1 class="font-display font-bold text-xl" style="color:var(--ink)">Selamat datang kembali</h1>
-    <p class="text-sm mt-1" style="color:var(--muted)">Masuk untuk melanjutkan belajar</p>
+    <p class="text-sm mt-1" style="color:var(--muted)">Masuk untuk menyimpan progres &amp; melihat profilmu</p>
 </div>
 
 @if($errors->any())
@@ -63,6 +63,12 @@
     Belum punya akun?
     <a href="{{ route('register') }}" class="font-medium hover:underline" style="color:var(--wedel)">
         Daftar sekarang
+    </a>
+</p>
+
+<p class="text-center text-xs mt-3" style="color:var(--muted)">
+    <a href="{{ route('dashboard') }}" class="hover:underline">
+        ← Lanjut belajar &amp; kuis tanpa masuk
     </a>
 </p>
 

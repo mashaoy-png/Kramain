@@ -53,7 +53,7 @@
 
             <p class="text-sm mb-1" style="color:var(--muted)">Diberikan kepada</p>
             <p class="text-3xl sm:text-4xl font-display font-bold mb-2 tracking-wide" style="color:var(--soga)">
-                {{ auth()->user()->name }}
+                {{ auth()->user()?->name ?? 'Siswa Pintar' }}
             </p>
 
             <div class="w-24 h-0.5 mx-auto mb-6" style="background:#EAD9AE"></div>
@@ -67,7 +67,7 @@
 
             <div class="grid grid-cols-3 gap-4 mb-8">
                 <div class="text-center">
-                    <p class="text-2xl font-display font-bold" style="color:var(--soga)">{{ auth()->user()->totalXp() }}</p>
+                    <p class="text-2xl font-display font-bold" style="color:var(--soga)">{{ auth()->check() ? auth()->user()->totalXp() : collect(session('userProgress', []))->sum('xp_earned') }}</p>
                     <p class="text-xs mt-0.5" style="color:var(--muted)">Total XP</p>
                 </div>
                 <div class="text-center border-x" style="border-color:var(--line)">

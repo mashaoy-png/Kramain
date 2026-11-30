@@ -58,20 +58,25 @@
 </div>
 @endif
 
+@php
+    $displayUserName = $currentUserName ?? auth()->user()?->name ?? 'Siswa Pintar';
+    $displayUserXp = $currentUserXp ?? (auth()->check() ? auth()->user()->totalXp() : collect(session('userProgress', []))->sum('xp_earned'));
+@endphp
+
 @if($currentUserRank > 3)
 <div class="rounded-2xl px-5 py-4 mb-4 flex items-center justify-between gap-4 border" style="background:#EAF0F6; border-color:#C9D9E8">
     <div class="flex items-center gap-3">
         <span class="text-lg font-display font-bold" style="color:var(--wedel)">#{{ $currentUserRank }}</span>
         <div class="w-9 h-9 rounded-full font-semibold text-sm flex items-center justify-center"
              style="background:var(--wedel); color:#fff">
-            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+            {{ strtoupper(substr($displayUserName, 0, 1)) }}
         </div>
         <div>
-            <p class="text-sm font-semibold" style="color:var(--wedel)">{{ auth()->user()->name }}</p>
+            <p class="text-sm font-semibold" style="color:var(--wedel)">{{ $displayUserName }}</p>
             <p class="text-xs" style="color:var(--muted)">Posisimu saat ini</p>
         </div>
     </div>
-    <span class="font-display font-bold" style="color:var(--soga)">{{ auth()->user()->totalXp() }} XP</span>
+    <span class="font-display font-bold" style="color:var(--soga)">{{ $displayUserXp }} XP</span>
 </div>
 @endif
 
@@ -83,7 +88,7 @@
         @forelse($leaderboard as $idx => $user)
         @php
             $rank       = $idx + 1;
-            $isSelf     = $user->id === auth()->id();
+            $isSelf     = $user->is_self ?? ($user->id === (auth()->id() ?? 1));
             $isTop3     = $rank <= 3;
             $rankEmoji  = match($rank) { 1 => '🥇', 2 => '🥈', 3 => '🥉', default => '' };
         @endphp

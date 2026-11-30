@@ -10,35 +10,45 @@ Route::get('/kamus', [DictionaryController::class, 'index'])->name('dictionary.i
 Route::get('/kamus/cari', [DictionaryController::class, 'search'])->name('dictionary.search');
 
 Route::get('/login', function () {
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
     return view('auth.login');
 })->name('login');
 
 Route::get('/register', function () {
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
     return view('auth.register');
 })->name('register');
 
-function getDefaultProgress() {
-    return [
-        1 => (object)[ 'status' => 'unlocked', 'score' => null, 'xp_earned' => 0 ],
-        2 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
-        3 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
-        4 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
-        5 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
-    ];
+if (!function_exists('getDefaultProgress')) {
+    function getDefaultProgress() {
+        return [
+            1 => (object)[ 'status' => 'unlocked', 'score' => null, 'xp_earned' => 0 ],
+            2 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
+            3 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
+            4 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
+            5 => (object)[ 'status' => 'locked', 'score' => null, 'xp_earned' => 0 ],
+        ];
+    }
 }
 
-function getUserProgress() {
-    $progress = session('userProgress');
-    if (!$progress || empty($progress)) {
-        $progress = getDefaultProgress();
-        session(['userProgress' => $progress]);
+if (!function_exists('getUserProgress')) {
+    function getUserProgress() {
+        $progress = session('userProgress');
+        if (!$progress || empty($progress)) {
+            $progress = getDefaultProgress();
+            session(['userProgress' => $progress]);
+        }
+        
+        $objectProgress = [];
+        foreach ($progress as $id => $p) {
+            $objectProgress[$id] = (object) $p;
+        }
+        return $objectProgress;
     }
-    
-    $objectProgress = [];
-    foreach ($progress as $id => $p) {
-        $objectProgress[$id] = (object) $p;
-    }
-    return $objectProgress;
 }
 
 Route::get('/dashboard', function () {
@@ -64,33 +74,50 @@ Route::get('/dashboard', function () {
 })->name('dashboard');
 
 Route::post('/login', function () {
-    \Illuminate\Support\Facades\Auth::loginUsingId(1);
-    return redirect()->route('dashboard');
+    $user = \App\Models\User::find(1) ?? \App\Models\User::first();
+    if ($user) {
+        \Illuminate\Support\Facades\Auth::login($user, request()->boolean('remember'));
+    }
+    return redirect()->intended(route('dashboard'));
 });
 
 Route::post('/register', function () {
-    \Illuminate\Support\Facades\Auth::loginUsingId(1);
+    $user = \App\Models\User::find(1) ?? \App\Models\User::first();
+    if ($user) {
+        \Illuminate\Support\Facades\Auth::login($user);
+    }
     session()->forget('userProgress');
     return redirect()->route('dashboard');
 });
 
 Route::get('/leaderboard', function () {
+    $userProgress = getUserProgress();
+    $currentUserXp = collect($userProgress)->sum('xp_earned');
+    $currentUserCompleted = collect($userProgress)->where('status', 'completed')->count();
+    $currentUserName = auth()->user()?->name ?? 'Siswa Pintar';
+
     $leaderboard = collect([
-        (object)['id' => 2, 'name' => 'Budi Setiawan', 'total_xp' => 450, 'completed_count' => 4],
-        (object)['id' => 3, 'name' => 'Siti Aminah', 'total_xp' => 300, 'completed_count' => 3],
-        (object)['id' => 4, 'name' => 'Joko Widodo', 'total_xp' => 250, 'completed_count' => 2],
-        (object)['id' => 1, 'name' => auth()->user()?->name ?? 'Siswa Pintar', 'total_xp' => collect(getUserProgress())->sum('xp_earned'), 'completed_count' => collect(getUserProgress())->where('status', 'completed')->count()],
+        (object)['id' => 2, 'name' => 'Budi Setiawan', 'total_xp' => 450, 'completed_count' => 4, 'is_self' => false],
+        (object)['id' => 3, 'name' => 'Siti Aminah', 'total_xp' => 300, 'completed_count' => 3, 'is_self' => false],
+        (object)['id' => 4, 'name' => 'Joko Widodo', 'total_xp' => 250, 'completed_count' => 2, 'is_self' => false],
+        (object)['id' => 1, 'name' => $currentUserName, 'total_xp' => $currentUserXp, 'completed_count' => $currentUserCompleted, 'is_self' => true],
     ])->sortByDesc('total_xp')->values();
-    
-    $currentUserRank = $leaderboard->search(fn($user) => $user->id === 1) + 1;
+
+    $currentUserRank = $leaderboard->search(fn($user) => $user->is_self) + 1;
 
     return view('leaderboard.index', [
         'leaderboard' => $leaderboard,
-        'currentUserRank' => $currentUserRank
+        'currentUserRank' => $currentUserRank,
+        'currentUserName' => $currentUserName,
+        'currentUserXp' => $currentUserXp,
     ]);
 })->name('leaderboard');
 
 Route::get('/profile', function () {
+    if (!auth()->check()) {
+        return redirect()->guest(route('login'));
+    }
+
     $userProgress = getUserProgress();
     $totalXp = collect($userProgress)->sum('xp_earned');
     $completedCount = collect($userProgress)->where('status', 'completed')->count();
