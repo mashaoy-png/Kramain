@@ -1,0 +1,641 @@
+{
+  "level": {
+    "id_level": 1,
+    "slug": "ngoko-lugu",
+    "nama": "Ngoko Lugu",
+    "deskripsi": "Bahasa informal setara yang digunakan antara teman sebaya yang akrab, adik, atau orang yang lebih muda dalam suasana santai.",
+    "xp_maksimal": 50,
+    "xp_per_soal": 5,
+    "ambang_lulus_persen": 75,
+    "minimal_benar": 8,
+    "urutan": 1,
+    "badge": {
+      "nama": "Wasis Ngoko Lugu",
+      "deskripsi": "Menyelesaikan Level 1 (Ngoko Lugu) dengan skor minimal 75%."
+    },
+    "status": "draft",
+    "aturan_susun_kalimat": "Semua token disimpan dalam huruf kecil agar tidak membocorkan posisi kata pertama; validasi backend dilakukan secara case-insensitive dan kapitalisasi ditampilkan otomatis di frontend.",
+    "catatan_ejaan": "Ditulis tanpa diakritik e; kesesuaian penulisan proklitik (serangkai vs tanda hubung) dan diakritik e/è/é perlu diverifikasi langsung terhadap Pedoman Umum Ejaan Bahasa Jawa Huruf Latin (Balai Bahasa Yogyakarta, 2006).",
+    "label": "[DRAFT - CEK VALIDATOR]"
+  },
+  "materi": [
+    {
+      "urutan": 1,
+      "judul": "Untuk Siapa? (Kanggo Sapa?)",
+      "isi": "Ngoko lugu digunakan kepada teman sebaya yang akrab, adik, atau orang yang lebih muda dalam suasana santai dan informal.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "urutan": 2,
+      "judul": "Ciri Kosakata (Tembunge)",
+      "isi": "Menggunakan kosakata ngoko dan netral, tanpa sisipan krama, krama inggil, maupun krama andhap. Kata ganti utama: 'aku' dan 'kowe'. Contoh: 'Kowe wis mangan?'",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "urutan": 3,
+      "judul": "Ciri Imbuhan (Imbuhane)",
+      "isi": "Menggunakan imbuhan ngoko: dak-, kok-, di-, -ku, -mu, -e, dan -ake. Contoh: dakgawa, kokgawa, digawa, bukumu, dakbalekake.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "urutan": 4,
+      "judul": "Batasan Pemakaian (Elinga)",
+      "isi": "Apabila berbicara kepada atau membicarakan orang yang dihormati (seperti guru, orang tua, atau kakak yang dihormati), ngoko lugu tidak memadai. Ragam yang lebih tepat akan dipelajari mulai Level 2 (Ngoko Alus).",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    }
+  ],
+  "kosakata": [
+    {
+      "id_kosakata": "L1-K01",
+      "arti": "makan",
+      "ngoko": "mangan",
+      "krama": "nedha",
+      "krama_inggil": "dhahar",
+      "krama_andhap": null,
+      "catatan": null,
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K02",
+      "arti": "minum",
+      "ngoko": "ngombe",
+      "krama": "ngombe",
+      "krama_inggil": "ngunjuk",
+      "krama_andhap": null,
+      "catatan": "Perlu cek validator: apakah bentuk krama ditetapkan 'nginum' atau sama dengan ngoko ('ngombe') sesuai kamus rujukan utama.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K03",
+      "arti": "tidur",
+      "ngoko": "turu",
+      "krama": "tilem",
+      "krama_inggil": "sare",
+      "krama_andhap": null,
+      "catatan": null,
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K04",
+      "arti": "pergi",
+      "ngoko": "lunga",
+      "krama": "kesah",
+      "krama_inggil": "tindak",
+      "krama_andhap": null,
+      "catatan": null,
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K05",
+      "arti": "pulang",
+      "ngoko": "mulih",
+      "krama": "wangsul / mantuk",
+      "krama_inggil": "kondur",
+      "krama_andhap": null,
+      "catatan": "Perlu cek validator: penempatan 'mantuk' pada kategori krama atau krama andhap.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K06",
+      "arti": "membeli",
+      "ngoko": "tuku",
+      "krama": "tumbas",
+      "krama_inggil": "mundhut",
+      "krama_andhap": null,
+      "catatan": null,
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K07",
+      "arti": "membaca",
+      "ngoko": "maca",
+      "krama": "maos",
+      "krama_inggil": null,
+      "krama_andhap": null,
+      "catatan": "Perlu cek validator: tidak memiliki bentuk krama inggil terpisah (menggunakan bentuk krama 'maos').",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K08",
+      "arti": "menulis",
+      "ngoko": "nulis",
+      "krama": "nyerat",
+      "krama_inggil": null,
+      "krama_andhap": null,
+      "catatan": "Perlu cek validator: tidak memiliki bentuk krama inggil terpisah (menggunakan bentuk krama 'nyerat').",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K09",
+      "arti": "datang / tiba",
+      "ngoko": "teka",
+      "krama": "dugi",
+      "krama_inggil": "rawuh",
+      "krama_andhap": null,
+      "catatan": "Perlu cek validator: padanan krama 'dugi' vs 'dhateng' untuk makna datang.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K10",
+      "arti": "berkata",
+      "ngoko": "kandha",
+      "krama": "criyos",
+      "krama_inggil": "ngendika",
+      "krama_andhap": "matur",
+      "catatan": "Perlu cek validator: penggunaan 'sanjang' vs 'criyos' sebagai bentuk krama baku di DIY.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K11",
+      "arti": "meminta",
+      "ngoko": "njaluk",
+      "krama": "nedha",
+      "krama_inggil": "mundhut",
+      "krama_andhap": "nyuwun",
+      "catatan": "'nedha' juga bermakna makan; 'mundhut' juga bermakna membeli atau mengambil sesuai konteks.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_kosakata": "L1-K12",
+      "arti": "memberi",
+      "ngoko": "weneh / menehi",
+      "krama": "suka / nyukani",
+      "krama_inggil": "paring / maringi",
+      "krama_andhap": "caos / nyaosi; atur / ngaturi",
+      "catatan": "Perlu cek validator: pembedaan konteks pemakaian 'nyaosi' dan 'ngaturi' dalam ragam krama andhap.",
+      "label": "[DRAFT - CEK VALIDATOR]"
+    }
+  ],
+  "skenario_dialog": [
+    {
+      "id_skenario": "L1-D1",
+      "judul": "Jajan ing Kantin",
+      "konteks_situasi": "Jam istirahat di kantin sekolah. Dua teman sekelas yang akrab sedang berbincang.",
+      "penutur": "Dimas (siswa kelas X)",
+      "lawan_tutur": "Rani (teman sebaya)",
+      "dialog": [
+        {
+          "urutan": 1,
+          "nama": "Dimas",
+          "ujaran": "Ran, kowe wis mangan durung?",
+          "terjemahan_id": "Ran, kamu sudah makan belum?"
+        },
+        {
+          "urutan": 2,
+          "nama": "Rani",
+          "ujaran": "Durung. Aku arep tuku soto.",
+          "terjemahan_id": "Belum. Aku mau beli soto."
+        },
+        {
+          "urutan": 3,
+          "nama": "Dimas",
+          "ujaran": "Ayo bareng. Aku ya ngelih.",
+          "terjemahan_id": "Ayo bareng. Aku juga lapar."
+        },
+        {
+          "urutan": 4,
+          "nama": "Rani",
+          "ujaran": "Kowe arep ngombe apa?",
+          "terjemahan_id": "Kamu mau minum apa?"
+        },
+        {
+          "urutan": 5,
+          "nama": "Dimas",
+          "ujaran": "Es teh wae. Dhuwitku mung sithik.",
+          "terjemahan_id": "Es teh saja. Uangku cuma sedikit."
+        },
+        {
+          "urutan": 6,
+          "nama": "Rani",
+          "ujaran": "Ya wis, ayo antre.",
+          "terjemahan_id": "Ya sudah, ayo antre."
+        }
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_skenario": "L1-D2",
+      "judul": "Ngrewangi Adhik Sinau",
+      "konteks_situasi": "Malam hari di rumah. Kakak membantu adiknya mengerjakan PR.",
+      "penutur": "Bayu (kakak)",
+      "lawan_tutur": "Sinta (adik)",
+      "catatan_validator": "Cek kewajaran penggunaan 'aku' oleh adik kepada 'Mas' untuk materi Level 1 di DIY, atau apakah lebih aman diganti percakapan dua saudara sebaya/sepupu.",
+      "dialog": [
+        {
+          "urutan": 1,
+          "nama": "Bayu",
+          "ujaran": "Dhik, kowe lagi apa?",
+          "terjemahan_id": "Dik, kamu sedang apa?"
+        },
+        {
+          "urutan": 2,
+          "nama": "Sinta",
+          "ujaran": "Aku lagi nggarap PR, Mas.",
+          "terjemahan_id": "Aku sedang mengerjakan PR, Mas."
+        },
+        {
+          "urutan": 3,
+          "nama": "Bayu",
+          "ujaran": "Wis maca soale durung?",
+          "terjemahan_id": "Sudah membaca soalnya belum?"
+        },
+        {
+          "urutan": 4,
+          "nama": "Sinta",
+          "ujaran": "Uwis, nanging ana sing angel.",
+          "terjemahan_id": "Sudah, tetapi ada yang sulit."
+        },
+        {
+          "urutan": 5,
+          "nama": "Bayu",
+          "ujaran": "Endi? Kene dakwarahi.",
+          "terjemahan_id": "Mana? Sini aku ajari."
+        },
+        {
+          "urutan": 6,
+          "nama": "Sinta",
+          "ujaran": "Iki, Mas. Nomer telu.",
+          "terjemahan_id": "Ini, Mas. Nomor tiga."
+        }
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_skenario": "L1-D3",
+      "judul": "Kerja Kelompok",
+      "konteks_situasi": "Sepulang sekolah di rumah teman, mengerjakan tugas kelompok bersama.",
+      "penutur": "Sekar (siswa)",
+      "lawan_tutur": "Bagas (teman sekelompok)",
+      "dialog": [
+        {
+          "urutan": 1,
+          "nama": "Sekar",
+          "ujaran": "Gas, bukune wis kokgawa?",
+          "terjemahan_id": "Gas, bukunya sudah kamu bawa?"
+        },
+        {
+          "urutan": 2,
+          "nama": "Bagas",
+          "ujaran": "Wis, iki dakgawa loro.",
+          "terjemahan_id": "Sudah, ini kubawa dua."
+        },
+        {
+          "urutan": 3,
+          "nama": "Sekar",
+          "ujaran": "Apik. Kowe sing maca, aku sing nulis.",
+          "terjemahan_id": "Bagus. Kamu yang membaca, aku yang menulis."
+        },
+        {
+          "urutan": 4,
+          "nama": "Bagas",
+          "ujaran": "Ya. Yen ora mudheng, kandha wae.",
+          "terjemahan_id": "Ya. Kalau tidak paham, bilang saja."
+        },
+        {
+          "urutan": 5,
+          "nama": "Sekar",
+          "ujaran": "Sesuk digarap maneh, ya?",
+          "terjemahan_id": "Besok dikerjakan lagi, ya?"
+        },
+        {
+          "urutan": 6,
+          "nama": "Bagas",
+          "ujaran": "Ya. Saiki aku arep mulih dhisik.",
+          "terjemahan_id": "Ya. Sekarang aku mau pulang dulu."
+        }
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    }
+  ],
+  "soal": [
+    {
+      "id_soal": "L1-S01",
+      "tipe_soal": "pilihan_ganda",
+      "xp": 5,
+      "konteks_situasi": "Di kantin, kamu bertanya kepada teman akrab apakah ia sudah makan.",
+      "pertanyaan": "Kalimat manakah yang paling tepat?",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Kowe wis mangan durung?"
+        },
+        {
+          "id": "B",
+          "teks": "Panjenengan sampun dhahar dereng?"
+        },
+        {
+          "id": "C",
+          "teks": "Sampeyan sampun nedha dereng?"
+        },
+        {
+          "id": "D",
+          "teks": "Kowe wis dhahar durung?"
+        }
+      ],
+      "kunci_jawaban": "A",
+      "penjelasan_feedback": "Untuk teman sebaya yang akrab digunakan ragam ngoko lugu: 'kowe' dan 'mangan'. Opsi B dan C terlalu formal/berjarak, sedangkan opsi D mencampur krama inggil 'dhahar' dengan kata ganti 'kowe' sehingga tidak tepat.",
+      "pola_kesalahan_distractor": {
+        "B": "ragam_terlalu_halus_krama_alus",
+        "C": "ragam_terlalu_halus_krama_lugu",
+        "D": "campur_krama_inggil"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S02",
+      "tipe_soal": "pilihan_ganda",
+      "xp": 5,
+      "konteks_situasi": "Teman akrabmu bertanya, 'Kowe arep menyang ngendi?' Kamu hendak pergi ke perpustakaan.",
+      "pertanyaan": "Jawaban manakah yang paling tepat?",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Aku arep tindak perpustakaan."
+        },
+        {
+          "id": "B",
+          "teks": "Aku arep menyang perpustakaan."
+        },
+        {
+          "id": "C",
+          "teks": "Kula badhe kesah dhateng perpustakaan."
+        },
+        {
+          "id": "D",
+          "teks": "Aku badhe menyang perpustakaan."
+        }
+      ],
+      "kunci_jawaban": "B",
+      "penjelasan_feedback": "Kepada teman akrab digunakan ngoko lugu: 'aku arep menyang'. 'Tindak' adalah krama inggil yang tidak boleh dipakai untuk diri sendiri. Opsi C terlalu formal, sedangkan opsi D mencampur kata krama 'badhe' ke dalam kalimat ngoko.",
+      "pola_kesalahan_distractor": {
+        "A": "krama_inggil_untuk_diri_sendiri",
+        "C": "ragam_terlalu_halus_krama_lugu",
+        "D": "campur_krama"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S03",
+      "tipe_soal": "pilihan_ganda",
+      "xp": 5,
+      "konteks_situasi": "Hari sudah malam. Kamu menyuruh adikmu untuk segera tidur.",
+      "pertanyaan": "Kalimat manakah yang paling tepat?",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Dhik, ndang sare, wis bengi."
+        },
+        {
+          "id": "B",
+          "teks": "Dhik, ndang tilem, wis bengi."
+        },
+        {
+          "id": "C",
+          "teks": "Dhik, ndang turu, wis bengi."
+        },
+        {
+          "id": "D",
+          "teks": "Dhik, mangga tilem, sampun dalu."
+        }
+      ],
+      "kunci_jawaban": "C",
+      "penjelasan_feedback": "Kepada adik digunakan ngoko lugu dengan kosakata 'turu' dan 'bengi'. 'Sare' (krama inggil) dan 'tilem' (krama) tidak sesuai untuk adik dalam suasana santai, sedangkan opsi D bernuansa terlalu formal.",
+      "pola_kesalahan_distractor": {
+        "A": "campur_krama_inggil",
+        "B": "campur_krama",
+        "D": "ragam_terlalu_halus_krama"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S04",
+      "tipe_soal": "pilihan_ganda",
+      "xp": 5,
+      "konteks_situasi": "Di kelas, kamu ingin meminjam pulpen milik teman sebangku yang akrab.",
+      "pertanyaan": "Kalimat manakah yang paling tepat?",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Kula nyambut pulpen sampeyan, nggih."
+        },
+        {
+          "id": "B",
+          "teks": "Aku nyilih pulpen panjenengan, ya."
+        },
+        {
+          "id": "C",
+          "teks": "Aku ngampil pulpenmu, ya."
+        },
+        {
+          "id": "D",
+          "teks": "Aku nyilih pulpenmu, ya."
+        }
+      ],
+      "kunci_jawaban": "D",
+      "penjelasan_feedback": "Ngoko lugu memakai kata 'nyilih' dan akhiran '-mu'. Opsi A terlalu formal (krama lugu). Opsi B keliru memakai kata ganti hormat 'panjenengan' untuk teman akrab. Opsi C salah karena 'ngampil' adalah krama inggil yang tidak boleh digunakan untuk tindakan diri sendiri maupun situasi santai sebaya.",
+      "pola_kesalahan_distractor": {
+        "A": "ragam_terlalu_halus_krama_lugu",
+        "B": "salah_pronomina",
+        "C": "krama_inggil_untuk_diri_sendiri"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S05",
+      "tipe_soal": "terjemahan",
+      "xp": 5,
+      "konteks_situasi": "Kamu memberi tahu teman akrabmu tentang rencanamu ke koperasi sekolah.",
+      "pertanyaan": "Terjemahkan ke dalam bahasa Jawa yang sesuai konteks: 'Aku mau membeli buku.'",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Aku arep tuku buku."
+        },
+        {
+          "id": "B",
+          "teks": "Aku arep mundhut buku."
+        },
+        {
+          "id": "C",
+          "teks": "Kula badhe tumbas buku."
+        },
+        {
+          "id": "D",
+          "teks": "Aku arep tumbas buku."
+        }
+      ],
+      "kunci_jawaban": "A",
+      "penjelasan_feedback": "Padanan ngoko untuk 'membeli' adalah 'tuku'. 'Mundhut' (krama inggil) tidak boleh dipakai untuk diri sendiri, 'tumbas' adalah ragam krama, dan opsi C terlalu formal untuk teman akrab.",
+      "pola_kesalahan_distractor": {
+        "B": "krama_inggil_untuk_diri_sendiri",
+        "C": "ragam_terlalu_halus_krama_lugu",
+        "D": "campur_krama"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S06",
+      "tipe_soal": "terjemahan",
+      "xp": 5,
+      "konteks_situasi": "Teman sekelas bertanya kepadamu tentang pengumuman di mading sekolah.",
+      "pertanyaan": "Apa arti kalimat berikut dalam bahasa Indonesia: 'Kowe wis maca pengumumane durung?'",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Kamu sedang menulis pengumuman?"
+        },
+        {
+          "id": "B",
+          "teks": "Kamu sudah membaca pengumumannya belum?"
+        },
+        {
+          "id": "C",
+          "teks": "Aku sudah membaca pengumumannya."
+        },
+        {
+          "id": "D",
+          "teks": "Kamu mau membeli papan pengumuman?"
+        }
+      ],
+      "kunci_jawaban": "B",
+      "penjelasan_feedback": "'Kowe' berarti kamu, 'wis ... durung' berarti sudah ... belum, 'maca' berarti membaca, dan akhiran '-e' bermakna '-nya'.",
+      "pola_kesalahan_distractor": {
+        "A": "salah_kosakata_dan_aspek",
+        "C": "salah_pronomina",
+        "D": "salah_kosakata"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S07",
+      "tipe_soal": "terjemahan",
+      "xp": 5,
+      "konteks_situasi": "Kamu mengabari adikmu lewat pesan singkat mengenai jam pulang sekolah besok.",
+      "pertanyaan": "Terjemahkan ke dalam bahasa Jawa yang sesuai konteks: 'Besok aku pulang sore.'",
+      "opsi_jawaban": [
+        {
+          "id": "A",
+          "teks": "Sesuk aku kondur sore."
+        },
+        {
+          "id": "B",
+          "teks": "Sesuk aku wangsul sore."
+        },
+        {
+          "id": "C",
+          "teks": "Sesuk aku mulih sore."
+        },
+        {
+          "id": "D",
+          "teks": "Benjang kula wangsul sonten."
+        }
+      ],
+      "kunci_jawaban": "C",
+      "penjelasan_feedback": "Padanan ngoko untuk 'pulang' adalah 'mulih'. 'Kondur' adalah krama inggil yang hanya dipakai untuk orang yang dihormati, 'wangsul' adalah ragam krama, dan opsi D seluruhnya krama lugu sehingga terlalu formal untuk adik.",
+      "pola_kesalahan_distractor": {
+        "A": "krama_inggil_untuk_diri_sendiri",
+        "B": "campur_krama",
+        "D": "ragam_terlalu_halus_krama_lugu"
+      },
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S08",
+      "tipe_soal": "susun_kalimat",
+      "xp": 5,
+      "konteks_situasi": "Temanmu bertanya kamu sedang melakukan apa saat jam istirahat.",
+      "pertanyaan": "Susunlah kata-kata berikut menjadi kalimat bahasa Jawa yang benar sesuai konteks.",
+      "opsi_jawaban": [
+        "sega",
+        "aku",
+        "mangan",
+        "lagi"
+      ],
+      "kunci_jawaban": [
+        "aku",
+        "lagi",
+        "mangan",
+        "sega"
+      ],
+      "jawaban_alternatif": [
+        [
+          "lagi",
+          "mangan",
+          "sega",
+          "aku"
+        ]
+      ],
+      "penjelasan_feedback": "Urutan standar ngoko lugu: pelaku ('aku'), keterangan aspek ('lagi' = sedang), tindakan ('mangan'), lalu objek ('sega').",
+      "pola_kesalahan_distractor": [
+        "urutan_keterangan_aspek"
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S09",
+      "tipe_soal": "susun_kalimat",
+      "xp": 5,
+      "konteks_situasi": "Kamu melihat teman akrabmu bersiap-siap pergi dari kelas.",
+      "pertanyaan": "Susunlah kata-kata berikut menjadi kalimat bahasa Jawa yang benar sesuai konteks.",
+      "opsi_jawaban": [
+        "arep",
+        "ngendi",
+        "kowe",
+        "menyang"
+      ],
+      "kunci_jawaban": [
+        "kowe",
+        "arep",
+        "menyang",
+        "ngendi"
+      ],
+      "jawaban_alternatif": [
+        [
+          "arep",
+          "menyang",
+          "ngendi",
+          "kowe"
+        ]
+      ],
+      "penjelasan_feedback": "'Arep menyang ngendi' berarti 'mau pergi ke mana'. Untuk teman akrab digunakan kata ganti 'kowe'.",
+      "pola_kesalahan_distractor": [
+        "urutan_kata_tanya",
+        "urutan_preposisi"
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    },
+    {
+      "id_soal": "L1-S10",
+      "tipe_soal": "susun_kalimat",
+      "xp": 5,
+      "konteks_situasi": "Kamu berjanji mengembalikan buku milik teman sekelas besok.",
+      "pertanyaan": "Susunlah kata-kata berikut menjadi kalimat bahasa Jawa yang benar sesuai konteks.",
+      "opsi_jawaban": [
+        "sesuk",
+        "ya",
+        "dakbalekake",
+        "bukumu"
+      ],
+      "kunci_jawaban": [
+        "bukumu",
+        "dakbalekake",
+        "sesuk",
+        "ya"
+      ],
+      "jawaban_alternatif": [
+        [
+          "sesuk",
+          "bukumu",
+          "dakbalekake",
+          "ya"
+        ]
+      ],
+      "penjelasan_feedback": "Awalan 'dak-' menandai pelaku 'aku' dalam ngoko, dan akhiran '-mu' berarti milik 'kamu'. Partikel 'ya' diletakkan di akhir kalimat sebagai penegas.",
+      "pola_kesalahan_distractor": [
+        "urutan_partikel",
+        "urutan_objek_predikat"
+      ],
+      "label": "[DRAFT - CEK VALIDATOR]"
+    }
+  ]
+}

@@ -41,23 +41,31 @@
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full border"
                       style="color:var(--soga); background:#FBF3DF; border-color:#EAD9AE">
                     @switch($quiz->question_type)
-                        @case('mc')         Pilihan Ganda @break
-                        @case('fill_blank') Isi Rumpang @break
-                        @case('arrange')    Susun Kalimat @break
-                        @case('identify')   Identifikasi Tingkatan @break
-                        @case('dialogue')   Dialog Rumpang @break
-                        @case('error_find') Temukan Kesalahan @break
-                        @default            Soal @break
+                        @case('mc')          Pilihan Ganda @break
+                        @case('translation') Terjemahan @break
+                        @case('fill_blank')  Isi Rumpang @break
+                        @case('arrange')     Susun Kalimat @break
+                        @case('identify')    Identifikasi Tingkatan @break
+                        @case('dialogue')    Dialog Rumpang @break
+                        @case('error_find')  Temukan Kesalahan @break
+                        @default             Soal @break
                     @endswitch
                 </span>
             </div>
+
+            @if(!empty($quiz->context_situation))
+            <div class="mb-4 px-4 py-3 rounded-xl border text-sm leading-relaxed"
+                 style="background:var(--cream); border-color:var(--line); color:var(--muted)">
+                <span class="font-semibold" style="color:var(--soga)">Situasi:</span> {{ $quiz->context_situation }}
+            </div>
+            @endif
 
             <p class="text-base font-medium leading-relaxed mb-6" style="color:var(--ink)">
                 {{ $quiz->question_text }}
             </p>
 
-            {{-- PILIHAN GANDA (mc, identify) --}}
-            @if(in_array($quiz->question_type, ['mc', 'identify']))
+            {{-- PILIHAN GANDA & TERJEMAHAN (mc, translation, identify) --}}
+            @if(in_array($quiz->question_type, ['mc', 'translation', 'identify']))
             <div class="space-y-3" role="radiogroup">
                 @foreach($quiz->options as $option)
                 <label class="flex items-center gap-3.5 p-4 rounded-xl border cursor-pointer transition
@@ -259,8 +267,20 @@ function arrangeQuiz(quizId, words) {
     return {
         available: [...words],
         chosen: [],
-        pick(i) { this.chosen.push(this.available.splice(i, 1)[0]); markAnswered(currentQ); },
-        unpick(i) { this.available.push(this.chosen.splice(i, 1)[0]); }
+        pick(i) {
+            this.chosen.push(this.available.splice(i, 1)[0]);
+            markAnswered(currentQ);
+        },
+        unpick(i) {
+            this.available.push(this.chosen.splice(i, 1)[0]);
+            if (this.chosen.length === 0) {
+                answered.delete(currentQ);
+                const dot = document.getElementById('dot-' + currentQ);
+                if (dot) {
+                    dot.style.background = 'var(--wedel)';
+                }
+            }
+        }
     };
 }
 </script>

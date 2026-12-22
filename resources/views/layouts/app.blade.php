@@ -73,7 +73,9 @@
                 $navXp = auth()->check()
                     ? auth()->user()->totalXp()
                     : collect(session('userProgress', []))->sum('xp_earned');
-                $navCertReady = collect(session('userProgress', []))->where('status', 'completed')->count() === 5;
+                $navCertReady = auth()->check()
+                    ? auth()->user()->certificate_available
+                    : collect(session('userProgress', []))->where('status', 'completed')->count() === 5;
             @endphp
 
             {{-- XP Chip --}}

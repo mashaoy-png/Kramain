@@ -119,6 +119,68 @@
     </div>
     @endif
 
+    @if(!empty($reviewItems))
+    <div class="rounded-2xl border p-5 sm:p-6 mb-6" style="background:var(--card); border-color:var(--line)">
+        <h2 class="font-display font-semibold text-base mb-4" style="color:var(--ink)">
+            Pembahasan Jawaban
+        </h2>
+        <div class="space-y-4">
+            @foreach($reviewItems as $idx => $item)
+            <div class="rounded-xl border p-4" style="border-color:var(--line); background:var(--cream)">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="font-mono text-xs uppercase tracking-wider" style="color:var(--soga)">
+                        Soal {{ $idx + 1 }}
+                    </span>
+                    @if($item['is_correct'])
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Benar
+                    </span>
+                    @else
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+                        Salah
+                    </span>
+                    @endif
+                </div>
+
+                @if(!empty($item['context_situation']))
+                <p class="text-xs mb-1.5" style="color:var(--muted)">
+                    <span class="font-semibold">Situasi:</span> {{ $item['context_situation'] }}
+                </p>
+                @endif
+
+                <p class="text-sm font-medium mb-3" style="color:var(--ink)">
+                    {{ $item['question_text'] }}
+                </p>
+
+                <div class="space-y-1.5 text-xs">
+                    <p style="color:var(--muted)">
+                        Jawabanmu:
+                        <span class="font-semibold" style="color:{{ $item['is_correct'] ? 'var(--wedel)' : '#DC2626' }}">
+                            {{ $item['user_answer'] }}
+                        </span>
+                    </p>
+                    @if(!$item['is_correct'])
+                    <p style="color:var(--muted)">
+                        Kunci jawaban:
+                        <span class="font-semibold" style="color:var(--wedel)">
+                            {{ $item['correct_answer'] }}
+                        </span>
+                    </p>
+                    @endif
+                </div>
+
+                @if(!empty($item['feedback_explanation']))
+                <div class="mt-3 pt-2.5 border-t text-xs leading-relaxed" style="border-color:var(--line); color:var(--muted)">
+                    <span class="font-semibold" style="color:var(--soga)">Penjelasan:</span>
+                    {{ $item['feedback_explanation'] }}
+                </div>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
     <div class="flex flex-col sm:flex-row gap-3">
         <a href="{{ route('levels.show', $level->id) }}"
            class="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium
