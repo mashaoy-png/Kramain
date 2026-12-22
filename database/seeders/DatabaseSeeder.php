@@ -24,6 +24,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $this->call(DictionarySeeder::class);
+        $this->call([
+            DictionarySeeder::class,
+            LevelContentSeeder::class,
+        ]);
     }
 }

@@ -369,7 +369,7 @@
                             </svg>
                             Profil Saya
                         </a>
-                        @if(collect(session('userProgress', []))->where('status', 'completed')->count() === 5)
+                        @if(auth()->user()->certificate_available)
                         <a href="{{ route('certificate') }}"
                            class="flex items-center gap-2.5 px-4 py-2 text-sm transition hover:opacity-80"
                            style="color:var(--ink)">
